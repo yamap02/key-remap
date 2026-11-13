@@ -250,6 +250,7 @@
 "インポートできるプロファイルがありません。" = "There are no profiles to import.";
 "%@: basic 以外の manipulator をスキップしました。" = "%@: Skipped a manipulator that is not basic.";
 "%@: 自動選択の条件は取り込まず、無効にしました。" = "%@: Automatic selection conditions were not imported and are disabled.";
+"%@: ショートカットは取り込まず、無効にしました。" = "%@: The shortcut was not imported and is disabled.";
 "%@: %@ を実行します。内容を確認してください: %@" = "%@: Runs %@. Review it before importing: %@";
 "%@: 非対応フィールド %@。ルールをスキップしました。" = "%@: Unsupported fields %@. Skipped the rule.";
 "%@: %@ ルールをスキップしました。" = "%@: %@ Skipped the rule.";

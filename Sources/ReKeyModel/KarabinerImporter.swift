@@ -6,7 +6,8 @@ public struct ImportResult: Sendable {
     public init(profiles: [Profile], warnings: [String]) { self.profiles = profiles; self.warnings = warnings }
 }
 extension ImportResult {
-    /// Shared files may come from anyone: imported profiles never select themselves,
+    /// Shared files may come from anyone: imported profiles never select themselves
+    /// (no automatic selection, no shortcut),
     /// and every action that runs a command or opens an app is shown in full.
     public static func reviewed(_ profiles: [Profile], warnings: [String]) -> ImportResult {
         var result = ImportResult(profiles: [], warnings: warnings)
@@ -14,6 +15,10 @@ extension ImportResult {
             if p.auto_select != AutoSelect() {
                 p.auto_select = AutoSelect()
                 result.warnings.append(String(format: L("%@: 自動選択の条件は取り込まず、無効にしました。"), p.name))
+            }
+            if p.shortcut != nil {
+                p.shortcut = nil
+                result.warnings.append(String(format: L("%@: ショートカットは取り込まず、無効にしました。"), p.name))
             }
             for rule in p.rules + p.devices.flatMap(\.rules) {
                 for m in rule.manipulators {
