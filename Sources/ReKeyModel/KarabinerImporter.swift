@@ -5,6 +5,32 @@ public struct ImportResult: Sendable {
     public var warnings: [String]
     public init(profiles: [Profile], warnings: [String]) { self.profiles = profiles; self.warnings = warnings }
 }
+extension ImportResult {
+    /// Shared files may come from anyone: imported profiles never select themselves,
+    /// and every action that runs a command or opens an app is shown in full.
+    public static func reviewed(_ profiles: [Profile], warnings: [String]) -> ImportResult {
+        var result = ImportResult(profiles: [], warnings: warnings)
+        for var p in profiles {
+            if p.auto_select != AutoSelect() {
+                p.auto_select = AutoSelect()
+                result.warnings.append(String(format: L("%@: 自動選択の条件は取り込まず、無効にしました。"), p.name))
+            }
+            for rule in p.rules + p.devices.flatMap(\.rules) {
+                for m in rule.manipulators {
+                    for field in ["to", "to_if_alone", "to_if_held_down", "to_after_key_up"] {
+                        for a in m[field]?.array ?? [] {
+                            for kind in ["shell_command", "open_app"] {
+                                if let text = a[kind]?.string { result.warnings.append(String(format: L("%@: %@ を実行します。内容を確認してください: %@"), rule.name, kind, text)) }
+                            }
+                        }
+                    }
+                }
+            }
+            result.profiles.append(p)
+        }
+        return result
+    }
+}
 public enum KarabinerImporter {
     public static func read(_ data: Data) throws -> ImportResult {
         let root = try JSONDecoder().decode(JSONValue.self, from: data)
@@ -23,7 +49,6 @@ public enum KarabinerImporter {
             if var from = o["from"], let chord = from["simultaneous"]?.array { from["simultaneous"] = .array(chord.map(key)); o["from"] = from }
             for field in ["to", "to_if_alone", "to_if_held_down", "to_after_key_up"] {
                 if let actions = o[field]?.array {
-                    for a in actions where a["shell_command"] != nil { result.warnings.append(String(format: L("%@: shell_command を含みます。内容を確認してから使用してください。"), location)) }
                     o[field] = .array(actions.map(key))
                 }
             }

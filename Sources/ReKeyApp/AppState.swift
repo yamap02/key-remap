@@ -221,8 +221,8 @@ enum DaemonStatus: String {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             let data = try Data(contentsOf: url)
-            if let own = try? Configuration.decode(data) { importResult = .init(profiles: own.profiles, warnings: []) }
-            else { importResult = try KarabinerImporter.read(data) }
+            if let own = try? Configuration.decode(data) { importResult = .reviewed(own.profiles, warnings: []) }
+            else { let imported = try KarabinerImporter.read(data); importResult = .reviewed(imported.profiles, warnings: imported.warnings) }
             showImportReview = true
         } catch { self.error = error.localizedDescription }
     }

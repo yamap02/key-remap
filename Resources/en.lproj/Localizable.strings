@@ -249,7 +249,8 @@
 "Karabiner の profiles がありません。" = "The Karabiner file has no profiles.";
 "インポートできるプロファイルがありません。" = "There are no profiles to import.";
 "%@: basic 以外の manipulator をスキップしました。" = "%@: Skipped a manipulator that is not basic.";
-"%@: shell_command を含みます。内容を確認してから使用してください。" = "%@: Contains shell_command. Review it before use.";
+"%@: 自動選択の条件は取り込まず、無効にしました。" = "%@: Automatic selection conditions were not imported and are disabled.";
+"%@: %@ を実行します。内容を確認してください: %@" = "%@: Runs %@. Review it before importing: %@";
 "%@: 非対応フィールド %@。ルールをスキップしました。" = "%@: Unsupported fields %@. Skipped the rule.";
 "%@: %@ ルールをスキップしました。" = "%@: %@ Skipped the rule.";
 "%@: 配列形式でない simple_modifications は非対応です。" = "%@: simple_modifications that are not an array are not supported.";
