@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="216" viewBox="0 0 900 216" role="img" aria-label="2  ドライバを入手・インストール">
+<rect width="900" height="216" rx="16" fill="#f2f5fa"/>
+<g font-family="-apple-system, BlinkMacSystemFont, Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="28" y="38" font-size="22" font-weight="700" fill="#17243a">2  ドライバを入手・インストール</text><text x="872" text-anchor="end" y="36" font-size="13" font-weight="400" fill="#65748a">操作のイメージ</text>
+<rect x="28" y="60" width="380" height="126" rx="12" fill="white" stroke="#d8e0eb"/>
+<rect x="492" y="60" width="380" height="126" rx="12" fill="white" stroke="#d8e0eb"/>
+<circle cx="56" cy="91" r="13" fill="#dceaff"/><text x="56" text-anchor="middle" y="96" font-size="14" font-weight="700" fill="#2255a4">1</text>
+<text x="80" y="96" font-size="19" font-weight="700" fill="#25344b">公式 8.6.0 パッケージ</text><text x="48" y="148" font-size="17" font-weight="400" fill="#25344b">GitHub からダウンロード</text>
+<path d="M431 123h33m-9-9 9 9-9 9" fill="none" stroke="#6081ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="91" r="13" fill="#dceaff"/><text x="520" text-anchor="middle" y="96" font-size="14" font-weight="700" fill="#2255a4">2</text>
+<text x="544" y="96" font-size="19" font-weight="700" fill="#25344b">ダウンロードした pkg</text><text x="512" y="148" font-size="17" font-weight="400" fill="#25344b">開いて案内に従う</text>
+</g></svg>

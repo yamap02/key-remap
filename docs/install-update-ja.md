@@ -4,18 +4,34 @@
 
 ## 初めてインストールする
 
+以下の画像は操作の流れを示すイメージ図です。実際の画面は macOS のバージョンなどにより異なります。
+
 1. 利用中の Mac に別の入力手段があることを確認し、Karabiner-Elements の入力サービスなど、キーボードを占有する他のリマップアプリを停止します。
+![別の入力手段を用意し、ほかのキー変更アプリを停止する](images/install/01-prepare.svg)
+
 2. ReKey が対応する公式 Karabiner VirtualHID ドライバをインストールします。現在の開発版は [公式の 8.6.0 パッケージ](https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/blob/ac836ed8a974cd5182495251855cabdb762f50cb/dist/Karabiner-DriverKit-VirtualHIDDevice-8.6.0.pkg) に対応しています。公開時には配布ページの対応バージョンを再確認してください。GitHub のファイル画面からダウンロードし、macOS のインストーラで開きます。
+![公式ドライバのパッケージをダウンロードしてインストールする](images/install/02-driver.svg)
+
 3. ターミナルで次のコマンドを実行します。macOS にシステム機能拡張の許可を求められたら、システム設定で許可し、必要に応じて再起動します。公式の[ドライバ導入手順](https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice#usage)も参照してください。
 
    ```sh
    /Applications/.Karabiner-VirtualHIDDevice-Manager.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager activate
    ```
 
+![ターミナルでドライバを有効にし、必要な許可を行う](images/install/03-activate.svg)
+
 4. [ReKey の GitHub Releases](https://github.com/yamap02/key-remap/releases) から初回導入用の pkg を入手し、開いて画面に従います。管理者認証は macOS の画面で行います。**現在は未署名・未公証の開発版です。macOS にブロックされた場合は「システム設定 → プライバシーとセキュリティ → このまま開く」で許可してください。Apple による発行者確認・公証はありません。**
+![ReKey のパッケージを入手し、インストーラを開く](images/install/04-rekey.svg)
+
 5. アプリケーションフォルダから ReKey を開き、「権限」画面の「入力サービスを登録」を押します。システム設定のバックグラウンド項目で ReKey のサービスと共有 Virtual HID デーモンを許可します。ReKey が共有デーモンを登録するため、公式の開発者向け手順にあるデーモンのターミナル常駐起動は不要です。
+![ReKey で入力サービスを登録し、バックグラウンド項目を許可する](images/install/05-services.svg)
+
 6. 「権限」画面で入力監視を確認し、必要なら Finder に表示される `rekey-core` をシステム設定の入力監視に追加・許可して「入力サービスを再起動」を押します。EventViewer を使う場合は ReKey Agent のアクセシビリティも許可します。macOS が追加の承認や再起動を求める場合は指示に従ってください。
+![rekey-core の入力監視を許可し、入力サービスを再起動する](images/install/06-permissions.svg)
+
 7. ReKey の画面でドライバと入力サービスの状態を確認し、簡単なキー変換を設定して、テキスト欄で押下と解放を確認します。入力できなくなった場合は別の入力手段で ReKey のサービスを停止します。
+
+![サービスの状態を確認し、キーの動作を試す](images/install/07-check.svg)
 
 公式ドライバ本体のライセンスは [Unlicense](https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/blob/ac836ed8a974cd5182495251855cabdb762f50cb/LICENSE.md) です。ReKey に含まれる Sparkle とその他の依存物のライセンスは、app の `Contents/Resources/Licenses/` にあります。公開前の依存・ライセンス確認は未完了です。
 
